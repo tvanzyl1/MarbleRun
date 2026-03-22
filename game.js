@@ -320,10 +320,7 @@ function intersectsCriticalZones(x, y, dims) {
   const bucketZone = { x: state.bucket.x, y: state.bucket.y, width: state.bucket.width + 46, height: state.bucket.height + 32 };
   if (rectIntersect(x, y, dims.width, dims.height, marbleZone.x, marbleZone.y, marbleZone.width, marbleZone.height)) return true;
   if (rectIntersect(x, y, dims.width, dims.height, bucketZone.x, bucketZone.y, bucketZone.width, bucketZone.height)) return true;
-  return state.pieces.some((piece) => {
-    const other = getPieceSize(piece.type, piece.rotation);
-    return rectIntersect(x, y, dims.width + 12, dims.height + 12, piece.x, piece.y, other.width + 12, other.height + 12);
-  });
+  return false;
 }
 
 function getPlacementPreview() {
