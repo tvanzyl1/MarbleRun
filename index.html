@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Marble Drop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="backdrop-glow glow-a"></div>
+    <div class="backdrop-glow glow-b"></div>
+
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-kicker">Arcade Puzzle Sandbox</span>
+        <h1>Neon Marble Drop</h1>
+        <p>Guide the chaos. Build a toy-track route, launch the marble, and cash in what points you can keep.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="mode-pill">
+          <input type="checkbox" id="hazardToggle">
+          <span>Hazards</span>
+        </label>
+        <label class="mode-pill">
+          <input type="checkbox" id="timedToggle">
+          <span>Time Crunch</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="control-panel">
+        <section class="panel hud-panel">
+          <div class="panel-title">Run Board</div>
+          <div class="stat-grid">
+            <div class="stat-card"><span class="stat-label">Score</span><strong id="scoreValue">1000</strong></div>
+            <div class="stat-card"><span class="stat-label">Piece Cost</span><strong id="costValue">25</strong></div>
+            <div class="stat-card"><span class="stat-label">Tool</span><strong id="selectedValue">Ramp</strong></div>
+            <div class="stat-card"><span class="stat-label">Timer</span><strong id="timerValue">Ready</strong></div>
+          </div>
+
+          <div class="button-row">
+            <button id="playButton" class="button primary">Play</button>
+            <button id="startButton" class="button primary">Start Run</button>
+            <button id="clearButton" class="button">Clear</button>
+            <button id="resetButton" class="button">Reset</button>
+          </div>
+
+          <div class="button-row compact">
+            <button id="rotateLeftButton" class="button">Rotate Left</button>
+            <button id="rotateRightButton" class="button">Rotate Right</button>
+          </div>
+
+          <p id="hintText" class="hint-text">Pick a piece, drag over the field, and place it before the drop.</p>
+        </section>
+
+        <section class="panel tray-panel">
+          <div class="panel-title">Shape Tray</div>
+          <div id="shapeTray" class="shape-tray" aria-label="Shape tray"></div>
+          <div class="tray-note">
+            <span>Tap or click to arm a piece.</span>
+            <span>Press <kbd>R</kbd> to rotate.</span>
+          </div>
+        </section>
+
+        <section class="panel info-panel">
+          <div class="panel-title">How It Works</div>
+          <p>Drop glossy toy-track pieces into the arena, spend points for each choice, and steer the marble into the bucket before it flames out or slips away.</p>
+          <div class="mini-stats">
+            <div><span>Best Score</span><strong id="bestScoreValue">0</strong></div>
+            <div><span>Status</span><strong id="statusValue">Menu</strong></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="game-panel">
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="960" height="640" aria-label="Marble Run playfield"></canvas>
+          <div id="overlay" class="overlay visible">
+            <div class="overlay-card">
+              <span id="overlayEyebrow" class="overlay-eyebrow">Toy Machine Online</span>
+              <h2 id="overlayTitle">Plot the perfect bounce.</h2>
+              <p id="overlayBody">Place ramps, curves, bumpers, funnels, and spring pads to guide the marble from the launch gate to the bucket.</p>
+              <div class="overlay-actions">
+                <button id="overlayPrimary" class="button primary">Play</button>
+                <button id="overlaySecondary" class="button">Toggle Modes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
